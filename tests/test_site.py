@@ -79,6 +79,15 @@ class AssetsTest(unittest.TestCase):
     def test_stylesheet_exists(self):
         self.assertTrue((SITE / "styles.css").is_file())
 
+    def test_local_images_exist_and_are_small(self):
+        page = (SITE / "index.html").read_text(encoding="utf-8")
+        import re
+        for src in re.findall(r'<img[^>]+src="([^"]+)"', page):
+            self.assertFalse(urlparse(src).scheme, f"image must be self-hosted: {src}")
+            path = SITE / src
+            self.assertTrue(path.is_file(), src)
+            self.assertLess(path.stat().st_size, 200_000, f"{src} too large")
+
 
 if __name__ == "__main__":
     unittest.main()
