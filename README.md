@@ -31,7 +31,7 @@ python3 -m unittest discover tests
 Checks: internal anchors resolve, external links are HTTPS, `target="_blank"` links carry
 `rel="noopener noreferrer"`, a strict CSP is present, and no scripts are on the page.
 
-## Deploy (not done yet)
+## Deploy
 
-The domain currently points at Google Sites (`www` CNAME → `ghs.googlehosted.com`).
-To cut over to GitHub Pages / Cloudflare Pages / Netlify, publish `site/` and repoint DNS.
+Pushing to `main` runs `.github/workflows/pages.yml`: tests, then publishes `site/` to GitHub Pages.
+Pull requests run the tests only. Custom domain: `www.ganapathy.xyz` (DNS at GoDaddy).
