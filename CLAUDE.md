@@ -32,6 +32,7 @@ on 2026-11-29. Snapshot tag: `snapshot-2026-11-29`.
 - Judging roles are in the **past tense** ("Served as a judge for"); peer review is current.
 - Profile links: LinkedIn, Blog, ORCiD, Google Scholar (`user=-RDp1CgAAAAJ`).
 - Never publish the personal email address.
+- Footer disclaimer (also on the blog): "Opinions are my own and don't represent my employer."
 
 ## Open items
 - Two papers still say "Indexing*" with no explanation or link.
