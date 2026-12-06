@@ -89,5 +89,11 @@ class AssetsTest(unittest.TestCase):
             self.assertLess(path.stat().st_size, 200_000, f"{src} too large")
 
 
+
+class CopyrightTests(unittest.TestCase):
+    def test_copyright_uses_the_same_full_name_as_the_other_sites(self):
+        html = (Path(__file__).resolve().parent.parent / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<p>© 2026 Ganapathy Subramanian Ramachandran</p>", html)
+
 if __name__ == "__main__":
     unittest.main()
