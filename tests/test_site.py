@@ -95,5 +95,14 @@ class CopyrightTests(unittest.TestCase):
         html = (Path(__file__).resolve().parent.parent / "site" / "index.html").read_text(encoding="utf-8")
         self.assertIn("<p>© 2026 Ganapathy Subramanian Ramachandran</p>", html)
 
+
+class FunProjectsTests(unittest.TestCase):
+    def test_fun_projects_link_every_kids_corner(self):
+        hrefs = {a.get("href") for a in _parse("index.html").links}
+        for url in ("https://kids.amuse.chat", "https://kids.amuse.chat/study/ai/", "https://kids.amuse.chat/study/coding/",
+                    "https://kids.amuse.chat/music/", "https://kids.amuse.chat/games/"):
+            self.assertIn(url, hrefs)
+
+
 if __name__ == "__main__":
     unittest.main()
