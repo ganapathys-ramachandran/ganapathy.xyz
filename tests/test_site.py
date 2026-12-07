@@ -100,7 +100,8 @@ class FunProjectsTests(unittest.TestCase):
     def test_fun_projects_link_every_kids_corner(self):
         hrefs = {a.get("href") for a in _parse("index.html").links}
         for url in ("https://kids.amuse.chat", "https://kids.amuse.chat/study/ai/", "https://kids.amuse.chat/study/coding/",
-                    "https://kids.amuse.chat/music/", "https://kids.amuse.chat/games/"):
+                    "https://kids.amuse.chat/music/", "https://kids.amuse.chat/games/",
+                    "https://kids.amuse.chat/stories/", "https://kids.amuse.chat/art/"):
             self.assertIn(url, hrefs)
 
 
