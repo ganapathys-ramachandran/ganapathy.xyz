@@ -97,12 +97,12 @@ class CopyrightTests(unittest.TestCase):
 
 
 class FunProjectsTests(unittest.TestCase):
-    def test_fun_projects_link_every_kids_corner(self):
-        hrefs = {a.get("href") for a in _parse("index.html").links}
-        for url in ("https://kids.amuse.chat", "https://kids.amuse.chat/study/ai/", "https://kids.amuse.chat/study/coding/",
-                    "https://kids.amuse.chat/music/", "https://kids.amuse.chat/games/",
-                    "https://kids.amuse.chat/stories/", "https://kids.amuse.chat/art/"):
-            self.assertIn(url, hrefs)
+    def test_one_fun_project_with_one_link(self):
+        """One entry, not a list of every corner (the owner, 2026-12-29)."""
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        section = html.split('id="fun"')[1].split("</section>")[0]
+        self.assertEqual(section.count("<li>"), 1)
+        self.assertEqual([part.split('"')[0] for part in section.split('href="')[1:]], ["https://kids.amuse.chat"])
 
 
 if __name__ == "__main__":
