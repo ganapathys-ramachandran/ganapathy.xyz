@@ -2,12 +2,17 @@
 
 from __future__ import annotations
 
+import sys
 import unittest
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 
-SITE = Path(__file__).resolve().parent.parent / "site"
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+sys.path.insert(0, str(ROOT / "tools"))
+import stamp  # noqa: E402
 
 
 class _Collector(HTMLParser):
@@ -91,6 +96,15 @@ class AssetsTest(unittest.TestCase):
 
 
 class CopyrightTests(unittest.TestCase):
+    def test_the_page_says_when_it_was_published(self):
+        source = (SITE / "index.html").read_text(encoding="utf-8")
+        page = stamp.stamp(source, datetime(2026, 12, 31, 0, 5, tzinfo=timezone(timedelta(hours=5, minutes=30))))
+        self.assertIn('Last updated <time datetime="2026-12-30T18:35Z">30 December 2026, 6:35 pm UTC</time>', page)
+        self.assertNotIn("Last updated", source, "a time in the repository would go stale")
+        with self.assertRaises(SystemExit):
+            stamp.stamp(page, datetime.now(timezone.utc))  # no place left: say so, don't publish without it
+        self.assertIn("python3 tools/stamp.py site/index.html", (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8"))
+
     def test_copyright_uses_the_same_full_name_as_the_other_sites(self):
         html = (Path(__file__).resolve().parent.parent / "site" / "index.html").read_text(encoding="utf-8")
         self.assertIn("<p>© 2026 Ganapathy Subramanian Ramachandran</p>", html)

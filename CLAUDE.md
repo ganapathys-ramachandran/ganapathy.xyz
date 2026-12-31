@@ -10,6 +10,7 @@ on 2026-11-29. Snapshot tag: `snapshot-2026-11-29`.
 - `tests/test_site.py`: stdlib unittest. Run `python3 -m unittest discover tests`.
   Checks: anchors resolve, links are HTTPS, `target=_blank` has `rel="noopener noreferrer"`,
   strict CSP present, no scripts, images are local and < 200 KB.
+- `tools/stamp.py`: the deploy workflow writes "Last updated ... UTC" into its copy of the footer (2026-12-30). No time in the repo, no JavaScript.
 - Preview: `python3 -m http.server 8000 --bind 127.0.0.1 --directory site`
   (also `ganapathy-site` in `ai-lab/.claude/launch.json`).
 
